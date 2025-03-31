@@ -1,7 +1,3 @@
-以下是一个中英双文的Gitee仓库介绍模板，突出项目核心价值和协作专业性：
-
----
-
 ### **Campus Ecosystem 校园生态管理系统**  
 **——基于自主实现数据结构的校园综合系统**  
 
@@ -74,12 +70,3 @@ A comprehensive campus management system integrating academic, library, and soci
 ### **价值主张 Value Proposition**  
 "用算法重新定义校园效率，以协作诠释工程专业"  
 *"Redefining campus efficiency with algorithms, demonstrating engineering professionalism through collaboration"*  
-
----
-
-这个介绍实现了：  
-1. **中英内容对称**：关键术语和技术点精准对应  
-2. **突出技术深度**：强调禁用内置函数的实现难度  
-3. **展示工程规范**：显性化团队协作流程  
-4. **分层信息设计**：用图标/符号提高可读性  
-5. **专业品牌感**：结尾的价值主张升华项目意义
