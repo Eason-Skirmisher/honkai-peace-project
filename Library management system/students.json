@@ -1,0 +1,109 @@
+{
+  "students": [
+    {
+      "username": "thomas_dubois",
+      "fullName": "Thomas Dubois",
+      "age": 21,
+      "school": "Chang'an University",
+      "interests": ["programming", "video games", "basketball"]
+    },
+    {
+      "username": "emma_martin",
+      "fullName": "Emma Martin",
+      "age": 20,
+      "school": "Chang'an University",
+      "interests": ["literature", "photography", "travel"]
+    },
+    {
+      "username": "lucas_bernard",
+      "fullName": "Lucas Bernard",
+      "age": 22,
+      "school": "Chang'an University",
+      "interests": ["mathematics", "chess", "piano"]
+    },
+    {
+      "username": "camille_petit",
+      "fullName": "Camille Petit",
+      "age": 19,
+      "school": "Chang'an University",
+      "interests": ["politics", "debates", "journalism"]
+    },
+    {
+      "username": "alexandre_dupont",
+      "fullName": "Alexandre Dupont",
+      "age": 21,
+      "school": "Chang'an University",
+      "interests": ["statistics", "economics", "tennis"]
+    },
+    {
+      "username": "julie_moreau",
+      "fullName": "Julie Moreau",
+      "age": 20,
+      "school": "Chang'an University",
+      "interests": ["painting", "sculpture", "art history"]
+    },
+    {
+      "username": "nicolas_leroy",
+      "fullName": "Nicolas Leroy",
+      "age": 23,
+      "school": "Chang'an University",
+      "interests": ["artificial intelligence", "robotics", "science fiction"]
+    },
+    {
+      "username": "sophie_lambert",
+      "fullName": "Sophie Lambert",
+      "age": 21,
+      "school": "Chang'an University",
+      "interests": ["finance", "entrepreneurship", "travel"]
+    },
+    {
+      "username": "antoine_blanc",
+      "fullName": "Antoine Blanc",
+      "age": 22,
+      "school": "Chang'an University",
+      "interests": ["classical music", "composition", "violin"]
+    },
+    {
+      "username": "chloe_rousseau",
+      "fullName": "Chloé Rousseau",
+      "age": 20,
+      "school": "Chang'an University",
+      "interests": ["sustainable development", "engineering", "hiking"]
+    },
+    {
+      "username": "paul_mercier",
+      "fullName": "Paul Mercier",
+      "age": 21,
+      "school": "Chang'an University",
+      "interests": ["international relations", "languages", "history"]
+    },
+    {
+      "username": "laura_fournier",
+      "fullName": "Laura Fournier",
+      "age": 19,
+      "school": "Chang'an University",
+      "interests": ["economics", "dance", "cinema"]
+    },
+    {
+      "username": "hugo_durand",
+      "fullName": "Hugo Durand",
+      "age": 22,
+      "school": "Chang'an University",
+      "interests": ["quantum physics", "astronomy", "science fiction"]
+    },
+    {
+      "username": "manon_lefevre",
+      "fullName": "Manon Lefèvre",
+      "age": 20,
+      "school": "Chang'an University",
+      "interests": ["marketing", "fashion", "cooking"]
+    },
+    {
+      "username": "maxime_simon",
+      "fullName": "Maxime Simon",
+      "age": 21,
+      "school": "Chang'an University",
+      "interests": ["architecture", "design", "photography"]
+    }
+  ]
+}
