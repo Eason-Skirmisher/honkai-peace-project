@@ -1,0 +1,214 @@
+{
+  "courses": [
+    {
+      "courseId": "CS101",
+      "title": "Introduction to Computer Science",
+      "department": "Computer Science",
+      "credits": 3,
+      "professor": "Dr. Alan Turing",
+      "schedule": {
+        "days": ["Monday", "Wednesday"],
+        "time": "09:00-10:30",
+        "room": "Tech Building 305"
+      },
+      "description": "Fundamental concepts of programming and computer science. Introduction to problem-solving methods and algorithm development.",
+      "prerequisites": []
+    },
+    {
+      "courseId": "MATH201",
+      "title": "Linear Algebra",
+      "department": "Mathematics",
+      "credits": 4,
+      "professor": "Dr. Sophie Germain",
+      "schedule": {
+        "days": ["Tuesday", "Thursday"],
+        "time": "11:00-12:30",
+        "room": "Science Hall 210"
+      },
+      "description": "Vector spaces, linear transformations, matrices, determinants, eigenvalues, eigenvectors, and applications.",
+      "prerequisites": ["MATH101"]
+    },
+    {
+      "courseId": "PHYS150",
+      "title": "Physics for Engineers",
+      "department": "Physics",
+      "credits": 4,
+      "professor": "Dr. Richard Feynman",
+      "schedule": {
+        "days": ["Monday", "Wednesday", "Friday"],
+        "time": "13:00-14:00",
+        "room": "Science Hall 110"
+      },
+      "description": "Mechanics, thermodynamics, waves, and optics with applications to engineering problems.",
+      "prerequisites": ["MATH101"]
+    },
+    {
+      "courseId": "ECON110",
+      "title": "Principles of Microeconomics",
+      "department": "Economics",
+      "credits": 3,
+      "professor": "Dr. Adam Smith",
+      "schedule": {
+        "days": ["Tuesday", "Thursday"],
+        "time": "14:00-15:30",
+        "room": "Business Building 401"
+      },
+      "description": "Study of how individuals and businesses make decisions in a world of scarcity. Supply, demand, market structures, and efficiency.",
+      "prerequisites": []
+    },
+    {
+      "courseId": "LIT205",
+      "title": "World Literature",
+      "department": "Literature",
+      "credits": 3,
+      "professor": "Dr. Jane Austen",
+      "schedule": {
+        "days": ["Monday", "Wednesday"],
+        "time": "15:00-16:30",
+        "room": "Humanities 203"
+      },
+      "description": "Survey of significant works of literature from various cultures and time periods.",
+      "prerequisites": ["LIT101"]
+    },
+    {
+      "courseId": "ART150",
+      "title": "Introduction to Drawing",
+      "department": "Fine Arts",
+      "credits": 2,
+      "professor": "Prof. Pablo Picasso",
+      "schedule": {
+        "days": ["Wednesday"],
+        "time": "09:00-12:00",
+        "room": "Arts Building 105"
+      },
+      "description": "Basic techniques of drawing, focusing on line, form, composition, and perspective.",
+      "prerequisites": []
+    },
+    {
+      "courseId": "PHIL220",
+      "title": "Ethics and Society",
+      "department": "Philosophy",
+      "credits": 3,
+      "professor": "Dr. Immanuel Kant",
+      "schedule": {
+        "days": ["Tuesday", "Thursday"],
+        "time": "09:30-11:00",
+        "room": "Humanities 301"
+      },
+      "description": "Examination of major ethical theories and their application to contemporary moral problems.",
+      "prerequisites": ["PHIL101"]
+    },
+    {
+      "courseId": "CS250",
+      "title": "Data Structures and Algorithms",
+      "department": "Computer Science",
+      "credits": 4,
+      "professor": "Dr. Ada Lovelace",
+      "schedule": {
+        "days": ["Monday", "Wednesday", "Friday"],
+        "time": "10:00-11:00",
+        "room": "Tech Building 401"
+      },
+      "description": "Design and analysis of algorithms and advanced data structures. Searching, sorting, hashing, graph algorithms.",
+      "prerequisites": ["CS101", "MATH201"]
+    },
+    {
+      "courseId": "BIO120",
+      "title": "Introduction to Biology",
+      "department": "Biology",
+      "credits": 4,
+      "professor": "Dr. Charles Darwin",
+      "schedule": {
+        "days": ["Tuesday", "Thursday"],
+        "time": "13:00-14:30",
+        "room": "Science Hall 305"
+      },
+      "description": "Basic principles of biology, including cell theory, genetics, evolution, and ecology.",
+      "prerequisites": []
+    },
+    {
+      "courseId": "PSYCH101",
+      "title": "Introduction to Psychology",
+      "department": "Psychology",
+      "credits": 3,
+      "professor": "Dr. Sigmund Freud",
+      "schedule": {
+        "days": ["Monday", "Wednesday"],
+        "time": "11:00-12:30",
+        "room": "Social Sciences 201"
+      },
+      "description": "Survey of major areas in psychology, including perception, cognition, development, personality, and social psychology.",
+      "prerequisites": []
+    },
+    {
+      "courseId": "MUS130",
+      "title": "Music Theory",
+      "department": "Music",
+      "credits": 3,
+      "professor": "Dr. Ludwig van Beethoven",
+      "schedule": {
+        "days": ["Tuesday", "Thursday"],
+        "time": "15:00-16:30",
+        "room": "Arts Building 210"
+      },
+      "description": "Fundamentals of music notation, scales, intervals, harmony, and form.",
+      "prerequisites": []
+    },
+    {
+      "courseId": "HIST240",
+      "title": "Modern European History",
+      "department": "History",
+      "credits": 3,
+      "professor": "Dr. Winston Churchill",
+      "schedule": {
+        "days": ["Monday", "Wednesday", "Friday"],
+        "time": "14:00-15:00",
+        "room": "Humanities 105"
+      },
+      "description": "Survey of European history from the French Revolution to the present day.",
+      "prerequisites": ["HIST101"]
+    },
+    {
+      "courseId": "CHEM110",
+      "title": "General Chemistry",
+      "department": "Chemistry",
+      "credits": 4,
+      "professor": "Dr. Marie Curie",
+      "schedule": {
+        "days": ["Tuesday", "Thursday"],
+        "time": "09:00-10:30",
+        "room": "Science Hall 410"
+      },
+      "description": "Fundamental principles of chemistry, including atomic structure, chemical bonding, reactions, and thermodynamics.",
+      "prerequisites": []
+    },
+    {
+      "courseId": "LANG110",
+      "title": "Spanish I",
+      "department": "Languages",
+      "credits": 3,
+      "professor": "Dr. Miguel Cervantes",
+      "schedule": {
+        "days": ["Monday", "Wednesday", "Friday"],
+        "time": "09:00-10:00",
+        "room": "Humanities 110"
+      },
+      "description": "Introduction to Spanish language and culture. Basic grammar, vocabulary, and conversation skills.",
+      "prerequisites": []
+    },
+    {
+      "courseId": "ENGI240",
+      "title": "Engineering Mechanics",
+      "department": "Engineering",
+      "credits": 4,
+      "professor": "Dr. Nikola Tesla",
+      "schedule": {
+        "days": ["Monday", "Wednesday"],
+        "time": "13:00-15:00",
+        "room": "Tech Building 210"
+      },
+      "description": "Principles of statics and dynamics, including force systems, equilibrium, structures, distributed forces, and kinematics.",
+      "prerequisites": ["PHYS150", "MATH201"]
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+    "grades_per_course": {
+        "CS101": {
+            "thomas_dubois": [85, 90, 78],
+            "emma_martin": [90, 88, 92],
+            "lucas_bernard": [78, 85, 80],
+            "camille_petit": [88, 84, 89],
+            "alexandre_dupont": [92, 87, 90],
+            "julie_moreau": [84, 86, 88],
+            "nicolas_leroy": [89, 91, 93],
+            "sophie_lambert": [87, 85, 88],
+            "antoine_blanc": [80, 82, 84],
+            "chloe_rousseau": [86, 88, 85],
+            "paul_mercier": [83, 81, 84],
+            "laura_fournier": [79, 82, 80],
+            "hugo_durand": [91, 89, 92],
+            "manon_lefevre": [82, 84, 83],
+            "maxime_simon": [88, 87, 89]
+        },
+        "MATH201": {
+            "thomas_dubois": [88, 85, 90],
+            "emma_martin": [85, 87, 88],
+            "lucas_bernard": [90, 92, 89],
+            "camille_petit": [87, 84, 86],
+            "alexandre_dupont": [84, 83, 85],
+            "julie_moreau": [89, 88, 90],
+            "nicolas_leroy": [92, 91, 93],
+            "sophie_lambert": [86, 85, 87],
+            "antoine_blanc": [83, 82, 84],
+            "chloe_rousseau": [88, 87, 89],
+            "paul_mercier": [81, 80, 83],
+            "laura_fournier": [85, 84, 86],
+            "hugo_durand": [90, 89, 92],
+            "manon_lefevre": [84, 83, 85],
+            "maxime_simon": [87, 86, 88]
+        },
+        "CS250": {
+            "thomas_dubois": [91, 89, 92],
+            "emma_martin": [89, 87, 90],
+            "lucas_bernard": [87, 85, 88],
+            "camille_petit": [90, 88, 91],
+            "alexandre_dupont": [88, 86, 89],
+            "julie_moreau": [86, 84, 87],
+            "nicolas_leroy": [93, 91, 94],
+            "sophie_lambert": [85, 83, 86],
+            "antoine_blanc": [84, 82, 85],
+            "chloe_rousseau": [89, 87, 90],
+            "paul_mercier": [82, 80, 83],
+            "laura_fournier": [87, 85, 88],
+            "hugo_durand": [92, 90, 93],
+            "manon_lefevre": [83, 81, 84],
+            "maxime_simon": [88, 86, 89]
+        }
+    }
+}
