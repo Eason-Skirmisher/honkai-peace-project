@@ -1,4 +1,7 @@
 import json
+import tkinter as tk
+from tkinter import messagebox
+
 
 # 1. Define core classes
 class Student:
@@ -40,7 +43,7 @@ class SimpleQueue:
         return self.items.pop(0) if self.items else None
 
     def is_empty(self):
-            return len(self.items) == 0
+        return len(self.items) == 0
 
 # 2. Load JSON files
 def load_courses_from_file(file_path):
@@ -183,6 +186,7 @@ scheduling_queue.enqueue("Adjust the schedule of CS101")
 # Add another scheduling request to the queue
 scheduling_queue.enqueue("Add a laboratory for MATH101")
 
+"""
 # 5. Command-line interactive interface
 def main_menu():
     while True:
@@ -261,6 +265,115 @@ def main_menu():
 
         else:
             print("Invalid choice")
- 
+            
 if __name__ == "__main__":
-    main_menu()
+
+"""
+
+# 5. GUI functions
+def view_all_courses():
+    course_list = ""
+    for course in courses:
+        prereqs = ", ".join(course.prerequisites) if course.prerequisites else "None"
+        course_list += f"- {course.course_id}: {course.title} (Prerequisites: {prereqs})\n"
+    messagebox.showinfo("Course List", course_list)
+
+
+def sort_students_by_name():
+    sorted_students = merge_sort(students.copy(), key='fullName')
+    student_list = ""
+    for s in sorted_students:
+        student_list += f"- {s.fullName}\n"
+    messagebox.showinfo("Students sorted by name", student_list)
+
+
+def sort_students_by_average_score():
+    sorted_students = merge_sort(students.copy(), key='average_score')
+    student_list = ""
+    for s in sorted_students:
+        student_list += f"- {s.fullName} (Average Score: {s.course_grades})\n"
+    messagebox.showinfo("Students sorted by average score", student_list)
+
+
+def check_enrollment_eligibility():
+    student_username = entry_username.get()
+    course_id = entry_course_id.get()
+    student = next((s for s in students if s.username == student_username), None)
+    course = next((c for c in courses if c.course_id == course_id), None)
+    if student and course:
+        if can_enroll(student, course):
+            messagebox.showinfo("Enrollment Eligibility", f"{student.fullName} is eligible to enroll in {course_id}")
+        else:
+            missing = [p for p in course.prerequisites if p not in student.completed_course_ids]
+            messagebox.showerror("Enrollment Eligibility", f"Unable to enroll: Missing prerequisite courses {', '.join(missing)}")
+    else:
+        messagebox.showerror("Error", "Student or course does not exist")
+
+
+def process_scheduling_requests():
+    if scheduling_queue.is_empty():
+        messagebox.showinfo("Scheduling Requests", "No pending scheduling requests")
+    else:
+        req = scheduling_queue.dequeue()
+        messagebox.showinfo("Processing Request", f"Processing request: {req}\nRemaining requests: {len(scheduling_queue.items)}")
+
+
+def sort_students_by_course_grade():
+    course_id = entry_course_grade.get()
+    enrolled_students = [s for s in students if course_id in s.course_grades]
+    if not enrolled_students:
+        messagebox.showerror("Error", "No students are enrolled in this course")
+        return
+    sorted_students = merge_sort(enrolled_students.copy(), key=lambda s: s.course_grades[course_id])
+    student_list = ""
+    for s in sorted_students:
+        student_list += f"- {s.fullName}: {s.course_grades[course_id]}\n"
+    messagebox.showinfo(f"Students sorted by {course_id} grade", student_list)
+
+
+# 6. Create GUI
+root = tk.Tk()
+root.title("Honkai-Peace Course Management System")
+root.geometry("400x300")
+
+# Create buttons
+btn_view_courses = tk.Button(root, text="View all courses", command=view_all_courses)
+btn_view_courses.pack(pady=5)
+
+btn_sort_name = tk.Button(root, text="Sort students by name", command=sort_students_by_name)
+btn_sort_name.pack(pady=5)
+
+btn_sort_score = tk.Button(root, text="Sort students by average score", command=sort_students_by_average_score)
+btn_sort_score.pack(pady=5)
+
+# Create labels and entries for enrollment check
+label_username = tk.Label(root, text="Student username:")
+label_username.pack(pady=2)
+entry_username = tk.Entry(root)
+entry_username.pack(pady=2)
+
+label_course_id = tk.Label(root, text="Course ID:")
+label_course_id.pack(pady=2)
+entry_course_id = tk.Entry(root)
+entry_course_id.pack(pady=2)
+
+btn_check_enrollment = tk.Button(root, text="Check enrollment eligibility", command=check_enrollment_eligibility)
+btn_check_enrollment.pack(pady=5)
+
+btn_process_requests = tk.Button(root, text="Process scheduling requests", command=process_scheduling_requests)
+btn_process_requests.pack(pady=5)
+
+# Create label and entry for course grade sorting
+label_course_grade = tk.Label(root, text="Course ID:")
+label_course_grade.pack(pady=2)
+entry_course_grade = tk.Entry(root)
+entry_course_grade.pack(pady=2)
+
+btn_sort_course_grade = tk.Button(root, text="Sort students by course grade", command=sort_students_by_course_grade)
+btn_sort_course_grade.pack(pady=5)
+
+btn_exit = tk.Button(root, text="Exit", command=root.destroy)
+btn_exit.pack(pady=20)
+
+root.mainloop()
+    
