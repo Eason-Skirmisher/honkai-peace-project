@@ -57,7 +57,7 @@ class SocialNetwork:
     
     def load_data(self, filename):
         """从JSON加载数据（仅提取所需字段）"""
-        with open(filename) as f:
+        with open("ressources\students.json") as f:
             data = json.load(f)
             for s in data['students']:
                 student = StudentNode(
