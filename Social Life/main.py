@@ -1,4 +1,6 @@
 import json
+import tkinter as tk
+from tkinter import messagebox
 
 class StudentNode:
     """简化版学生节点（仅含username/interests/relations）"""
@@ -119,12 +121,88 @@ class SocialNetwork:
             max_user = max(recommendations, key=lambda k: len(recommendations[k]))
             sorted_rec.append((max_user, recommendations.pop(max_user)))
         return sorted_rec
-network = SocialNetwork()
-network.load_data(r"C:\Users\hiber\Desktop\honkai-peace---project\Social Life\students.json")
-print("Thomas's friends:", network._get_student("thomas_dubois").relations.to_list())
-common = network.find_shared_interests("emma_martin", "sophie_lambert")
-print("emma_martin和sophie_lambert的共同兴趣:", common)
-recs = network.recommend_friends("sophie_lambert")
-print("给sophie_lambert的推荐好友（按共同兴趣数排序）：")
-for username, interests in recs:
-    print(f"- {username}: 共同兴趣 {len(interests)}个 ({', '.join(interests)})")
+class SocialNetworkGUI:
+    def __init__(self, root, social_network):
+        self.root = root
+        self.root.title("social networking system")
+        self.social_network = social_network
+
+        # 加载数据按钮
+        self.load_button = tk.Button(root, text="load data", command=self.load_data)
+        self.load_button.pack(pady=10)
+
+        # 用户名输入框
+        self.username_label = tk.Label(root, text="Enter user name:")
+        self.username_label.pack()
+        self.username_entry = tk.Entry(root)
+        self.username_entry.pack()
+
+        # 获取好友按钮
+        self.get_friends_button = tk.Button(root, text="Get friends", command=self.get_friends)
+        self.get_friends_button.pack(pady=10)
+
+        # 查找共同兴趣输入框
+        self.username1_label = tk.Label(root, text="Input the first user name:")
+        self.username1_label.pack()
+        self.username1_entry = tk.Entry(root)
+        self.username1_entry.pack()
+
+        self.username2_label = tk.Label(root, text="Enter the second user name:")
+        self.username2_label.pack()
+        self.username2_entry = tk.Entry(root)
+        self.username2_entry.pack()
+
+        # 查找共同兴趣按钮
+        self.find_shared_interests_button = tk.Button(root, text="Find common interests", command=self.find_shared_interests)
+        self.find_shared_interests_button.pack(pady=10)
+
+        # 推荐好友按钮
+        self.recommend_friends_button = tk.Button(root, text="Recommend friends", command=self.recommend_friends)
+        self.recommend_friends_button.pack(pady=10)
+
+        # 结果显示框
+        self.result_text = tk.Text(root, height=10, width=50)
+        self.result_text.pack(pady=10)
+
+    def load_data(self):
+        try:
+            self.social_network.load_data("Social Life/students.json")
+            messagebox.showinfo("Success", "Data loaded successfully!")
+        except Exception as e:
+            messagebox.showerror("Error", f"Data loading failed: {e}")
+
+    def get_friends(self):
+        username = self.username_entry.get()
+        friends = self.social_network.get_friends(username)
+        self.result_text.delete(1.0, tk.END)
+        if friends:
+            self.result_text.insert(tk.END, f"{username} Friends of: {', '.join(friends)}")
+        else:
+            self.result_text.insert(tk.END, f"Not found {username} Or this user has no friends.")
+
+    def find_shared_interests(self):
+        username1 = self.username1_entry.get()
+        username2 = self.username2_entry.get()
+        common_interests = self.social_network.find_shared_interests(username1, username2)
+        self.result_text.delete(1.0, tk.END)
+        if common_interests:
+            self.result_text.insert(tk.END, f"{username1} and {username2} Common interests are.: {', '.join(common_interests)}")
+        else:
+            self.result_text.insert(tk.END, f"{username1} and {username2} There is no common interest or the user does not exist.")
+
+    def recommend_friends(self):
+        username = self.username_entry.get()
+        recommendations = self.social_network.recommend_friends(username)
+        self.result_text.delete(1.0, tk.END)
+        if recommendations:
+            self.result_text.insert(tk.END, f"{username} recommended friends have:\n")
+            for friend, interests in recommendations:
+                self.result_text.insert(tk.END, f"{friend}: {', '.join(interests)}\n")
+        else:
+            self.result_text.insert(tk.END, f"Not found {username} Or there is no recommended friend.")
+
+if __name__ == "__main__":
+    root = tk.Tk()
+    social_network = SocialNetwork()
+    app = SocialNetworkGUI(root, social_network)
+    root.mainloop()
