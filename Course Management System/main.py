@@ -160,9 +160,9 @@ def can_enroll(student, course):
     return all(prereq in student.completed_course_ids for prereq in course.prerequisites)
 
 # 4. Initialize data
-COURSE_JSON_PATH = r"C:\Users\Lenovo\Desktop\honkai-peace---project\ressources\courses.json"
-STUDENT_JSON_PATH = r"C:\Users\Lenovo\Desktop\honkai-peace---project\ressources\students.json"
-GRADES_JSON_PATH = r"C:\Users\Lenovo\Desktop\honkai-peace---project\ressources\grades.json"
+COURSE_JSON_PATH = r"C:\Users\Lenovo\Desktop\honkai-peace---project\resources\courses.json"
+STUDENT_JSON_PATH = r"C:\Users\Lenovo\Desktop\honkai-peace---project\resources\students.json"
+GRADES_JSON_PATH = r"C:\Users\Lenovo\Desktop\honkai-peace---project\resources\grades.json"
 
 # Load courses from the JSON file
 courses = load_courses_from_file(COURSE_JSON_PATH)

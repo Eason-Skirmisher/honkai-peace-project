@@ -282,7 +282,7 @@ class SocialNetworkGUI:
 
     def load_data(self):
         try:
-            self.social_network.load_data("Social Life/students.json")
+            self.social_network.load_data("resources\students.json")
             messagebox.showinfo("Success", "Data loaded successfully!")
         except Exception as e:
             messagebox.showerror("Error", f"Data loading failed: {e}")
