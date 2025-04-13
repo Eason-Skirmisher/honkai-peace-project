@@ -3,7 +3,7 @@ import sys
 import tkinter as tk
 from tkinter import messagebox
 
-
+# Define the Student class
 class Student:
     def __init__(self, fullname, student_id=None):
         self.name = fullname
@@ -38,7 +38,7 @@ class Student:
     def lose_book(self):
         self.credit -= 1
 
-
+# Define the Book class
 class Book:
     book_id = 1
 
@@ -55,13 +55,13 @@ class Book:
     def __eq__(self, other):
         return self.id == other.id
 
-
+# Define the BookCount class
 class BookCount:
     def __init__(self, book, count):
         self.book = book
         self.count = count
 
-
+# Define the Library class
 class Library:
     def __init__(self):
         self.catalog = []
@@ -108,57 +108,76 @@ class Library:
 
         return [book_count.book for book_count in book_counts]
 
-
-def load_books(library):
+# Define the function to load book data from a file
+def load_courses_from_file(file_path):
     try:
-        with open('resources/books.json', 'r', encoding='utf-8') as file:
+        with open(file_path, 'r', encoding='utf-8') as file:
             book_data = json.load(file)
-        # Extract the book list from the nested structure
         book_list = book_data.get("books", [])
+        library_books = []
+        for data in book_list:
+            if not all(key in data for key in ["title", "authors", "year"]):
+                continue
+            new_book = Book(
+                title=data["title"],
+                authors=data["authors"],
+                year=data["year"]
+            )
+            library_books.append(new_book)
+        return library_books
+    except FileNotFoundError:
+        messagebox.showerror("Error", f"File not found: {file_path}")
+        sys.exit(1)
+    except json.JSONDecodeError:
+        messagebox.showerror("Error", f"JSON file format error: {file_path}")
+        sys.exit(1)
     except Exception as e:
         messagebox.showerror("Error", f"Error loading book data: {str(e)}")
         sys.exit(1)
 
-    for data in book_list:
-        if not all(key in data for key in ["title", "authors", "year"]):
-            messagebox.showwarning("Warning", f"Invalid data format: {data}")
-            continue
-        new_book = Book(
-            title=data["title"],
-            authors=data["authors"],
-            year=data["year"]
-        )
-        library.add_book(new_book)
-
-
-def load_students(library):
+# Define the function to load student data from a file
+def load_students_from_file(file_path):
     try:
-        with open('resources/students.json', 'r', encoding='utf-8') as file:
+        with open(file_path, 'r', encoding='utf-8') as file:
             student_data = json.load(file)
         students_list = student_data.get("students", [])
+        library_students = []
+        for data in students_list:
+            if isinstance(data, dict):
+                if "fullName" not in data:
+                    continue
+                new_student = Student(
+                    fullname=data["fullName"],
+                    student_id=data.get("username", None)
+                )
+                new_student.credit = data.get("credit", 3)
+                library_students.append(new_student)
+        return library_students
     except FileNotFoundError:
-        messagebox.showerror("Error", "students.json not found")
-        return
+        messagebox.showerror("Error", f"File not found: {file_path}")
+        return []
     except json.JSONDecodeError:
-        messagebox.showerror("Error", "students.json file format error")
+        messagebox.showerror("Error", f"JSON file format error: {file_path}")
+        return []
     except Exception as e:
         messagebox.showerror("Error", f"Error loading student data: {e}")
-        return
-    for data in students_list:
-        if isinstance(data, dict):
-            # Ensure the necessary fields exist
-            if "fullName" not in data:
-                messagebox.showwarning("Warning", f"Ignoring invalid student data: {data}")
-                continue
-            # Create a student instance
-            new_student = Student(
-                fullname=data["fullName"],
-                student_id=data.get("username", None)  # Use username as student_id
-            )
-            new_student.credit = data.get("credit", 3)
-            library.students.append(new_student)
+        return []
 
+# Specify the absolute file paths
+COURSE_JSON_PATH = r"D:\Users\双鸴\Documents\WeChat Files\wxid_1yunrolhtjk622\FileStorage\File\2025-04\honkai-peace---project\honkai-peace---project\resources\books.json"
+STUDENT_JSON_PATH = r"D:\Users\双鸴\Documents\WeChat Files\wxid_1yunrolhtjk622\FileStorage\File\2025-04\honkai-peace---project\honkai-peace---project\resources\students.json"
 
+# Create a library instance
+library = Library()
+# Load book data
+courses = load_courses_from_file(COURSE_JSON_PATH)
+for book in courses:
+    library.add_book(book)
+# Load student data
+students = load_students_from_file(STUDENT_JSON_PATH)
+library.students = students
+
+# GUI function for searching books
 def search_books_gui(library, text_widget):
     title = title_entry.get()
     authors = authors_entry.get()
@@ -179,7 +198,7 @@ def search_books_gui(library, text_widget):
     else:
         text_widget.insert(tk.END, "No relevant books found.")
 
-
+# GUI function for borrowing books
 def borrow_book_gui(library, text_widget, student_id_entry):
     student_id = student_id_entry.get()
     student = next((s for s in library.students if s.student_id == student_id), None)
@@ -201,7 +220,7 @@ def borrow_book_gui(library, text_widget, student_id_entry):
     else:
         messagebox.showerror("Failure", f"{student.name} failed to borrow {book.title}, reached the borrowing limit.")
 
-
+# GUI function for returning books
 def return_book_gui(library, text_widget):
     student_id = student_id_return_entry.get()
     student = next((s for s in library.students if s.student_id == student_id), None)
@@ -223,7 +242,7 @@ def return_book_gui(library, text_widget):
     else:
         messagebox.showerror("Failure", f"{student.name} did not borrow {book.title}, cannot return.")
 
-
+# GUI function for viewing the most borrowed books
 def get_most_borrowed_books_gui(library, text_widget):
     books = library.get_most_borrowed_books()
     text_widget.delete(1.0, tk.END)
@@ -234,15 +253,9 @@ def get_most_borrowed_books_gui(library, text_widget):
     else:
         text_widget.insert(tk.END, "No borrowing records yet.")
 
-
 # Create the main window
 root = tk.Tk()
 root.title("Library Management System")
-
-# Create a library instance
-library = Library()
-load_books(library)
-load_students(library)
 
 # Search books section
 tk.Label(root, text="Search Books").grid(row=0, column=0, columnspan=2)
@@ -291,4 +304,3 @@ result_text.grid(row=15, column=0, columnspan=2)
 
 # Run the main loop
 root.mainloop()
-    
