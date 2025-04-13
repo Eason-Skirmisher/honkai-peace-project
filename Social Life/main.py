@@ -1,30 +1,19 @@
-import json
 import tkinter as tk
 from tkinter import messagebox
+import json
 
-class StudentNode:
-    """简化版学生节点（仅含username/interests/relations）"""
-    def __init__(self, username, interests, relations):
-        self.username = username      # 唯一用户名
-        self.interests = interests    # 兴趣列表
-        self.relations = LinkedList() # 使用自定义链表存储好友
-        for friend in relations:
-            self.relations.append(friend)
 
 class LinkedListNode:
-    """链表节点类"""
     def __init__(self, data):
-        self.data = data  # 节点存储的数据
-        self.next = None  # 指向下一个节点的指针
+        self.data = data
+        self.next = None
 
 
 class LinkedList:
-    """完全自定义链表实现"""
     def __init__(self):
         self.head = None
-    
+
     def append(self, data):
-        """链表追加元素"""
         new_node = LinkedListNode(data)
         if not self.head:
             self.head = new_node
@@ -33,18 +22,16 @@ class LinkedList:
             while current.next:
                 current = current.next
             current.next = new_node
-    
+
     def contains(self, data):
-        """检查元素是否存在"""
         current = self.head
         while current:
             if current.data == data:
                 return True
             current = current.next
         return False
-    
+
     def to_list(self):
-        """转换为Python列表（仅用于输出）"""
         result = []
         current = self.head
         while current:
@@ -52,13 +39,22 @@ class LinkedList:
             current = current.next
         return result
 
+
+class StudentNode:
+    def __init__(self, username, interests, relations):
+        self.username = username
+        self.interests = interests
+        self.relations = LinkedList()
+        for friend in relations:
+            self.relations.append(friend)
+
+
 class SocialNetwork:
-    """精简版社交网络系统"""
     def __init__(self):
-        self.students = LinkedList()  # 存储所有学生
-    
+        self.students = LinkedList()
+        self.communities = {}
+
     def load_data(self, filename):
-        """从JSON加载数据（仅提取所需字段）"""
         with open(filename) as f:
             data = json.load(f)
             for s in data['students']:
@@ -68,59 +64,104 @@ class SocialNetwork:
                     relations=s['relations']
                 )
                 self.students.append(student)
-    
+
     def _get_student(self, username):
-        """根据用户名查找学生"""
         current = self.students.head
         while current:
             if current.data.username == username:
                 return current.data
             current = current.next
         return None
-    
+
     def get_friends(self, username):
-        """获取指定用户的所有好友"""
         student = self._get_student(username)
         return student.relations.to_list() if student else []
-    
+
     def find_shared_interests(self, username1, username2):
-        """找出两个用户的共同兴趣"""
         s1 = self._get_student(username1)
         s2 = self._get_student(username2)
         if not s1 or not s2:
             return []
-        
+
         common = []
-        # 手动实现列表交集（不使用set）
         for interest in s1.interests:
             if interest in s2.interests and interest not in common:
                 common.append(interest)
         return common
-    
+
     def recommend_friends(self, username):
-        """基于共同兴趣的好友推荐"""
         recommendations = {}
         target = self._get_student(username)
         if not target:
             return []
-        
-        # 遍历所有可能的好友
+
         current = self.students.head
         while current:
             candidate = current.data
-            # 排除自己和已有好友
             if candidate.username != username and not target.relations.contains(candidate.username):
                 common = self.find_shared_interests(username, candidate.username)
                 if common:
                     recommendations[candidate.username] = common
             current = current.next
-        
-        # 按共同兴趣数量排序（手动实现）
+
         sorted_rec = []
         while recommendations:
             max_user = max(recommendations, key=lambda k: len(recommendations[k]))
             sorted_rec.append((max_user, recommendations.pop(max_user)))
         return sorted_rec
+
+    def add_friend(self, username1, username2):
+        s1 = self._get_student(username1)
+        s2 = self._get_student(username2)
+        if s1 and s2:
+            if not s1.relations.contains(username2):
+                s1.relations.append(username2)
+                s2.relations.append(username1)
+                return True
+        return False
+
+    def filter_connections(self, interest):
+        filtered_connections = []
+        current = self.students.head
+        while current:
+            student = current.data
+            if interest in student.interests:
+                friends = self.get_friends(student.username)
+                for friend in friends:
+                    friend_node = self._get_student(friend)
+                    if interest in friend_node.interests:
+                        filtered_connections.append((student.username, friend))
+            current = current.next
+        return filtered_connections
+
+    def create_community(self, community_name, members):
+        self.communities[community_name] = members
+
+    def join_community(self, community_name, username):
+        if community_name in self.communities:
+            if username not in self.communities[community_name]:
+                self.communities[community_name].append(username)
+                return True
+        return False
+
+    def leave_community(self, community_name, username):
+        if community_name in self.communities:
+            if username in self.communities[community_name]:
+                self.communities[community_name].remove(username)
+                return True
+        return False
+
+    def find_bridges(self):
+        bridges = []
+        community_list = list(self.communities.values())
+        for i in range(len(community_list)):
+            for j in range(i + 1, len(community_list)):
+                for student in community_list[i]:
+                    if student in community_list[j]:
+                        bridges.append(student)
+        return bridges
+
+
 class SocialNetworkGUI:
     def __init__(self, root, social_network):
         self.root = root
@@ -153,12 +194,87 @@ class SocialNetworkGUI:
         self.username2_entry.pack()
 
         # 查找共同兴趣按钮
-        self.find_shared_interests_button = tk.Button(root, text="Find common interests", command=self.find_shared_interests)
+        self.find_shared_interests_button = tk.Button(root, text="Find common interests",
+                                                      command=self.find_shared_interests)
         self.find_shared_interests_button.pack(pady=10)
 
         # 推荐好友按钮
         self.recommend_friends_button = tk.Button(root, text="Recommend friends", command=self.recommend_friends)
         self.recommend_friends_button.pack(pady=10)
+
+        # 添加好友输入框
+        self.add_friend_username1_label = tk.Label(root, text="Enter the first user name to add friend:")
+        self.add_friend_username1_label.pack()
+        self.add_friend_username1_entry = tk.Entry(root)
+        self.add_friend_username1_entry.pack()
+
+        self.add_friend_username2_label = tk.Label(root, text="Enter the second user name to add friend:")
+        self.add_friend_username2_label.pack()
+        self.add_friend_username2_entry = tk.Entry(root)
+        self.add_friend_username2_entry.pack()
+
+        # 添加好友按钮
+        self.add_friend_button = tk.Button(root, text="Add friend", command=self.add_friend)
+        self.add_friend_button.pack(pady=10)
+
+        # 筛选连接输入框
+        self.filter_interest_label = tk.Label(root, text="Enter the interest to filter connections:")
+        self.filter_interest_label.pack()
+        self.filter_interest_entry = tk.Entry(root)
+        self.filter_interest_entry.pack()
+
+        # 筛选连接按钮
+        self.filter_connections_button = tk.Button(root, text="Filter connections", command=self.filter_connections)
+        self.filter_connections_button.pack(pady=10)
+
+        # 创建社区输入框
+        self.create_community_name_label = tk.Label(root, text="Enter the community name to create:")
+        self.create_community_name_label.pack()
+        self.create_community_name_entry = tk.Entry(root)
+        self.create_community_name_entry.pack()
+
+        self.create_community_members_label = tk.Label(root, text="Enter the members (comma separated) to create community:")
+        self.create_community_members_label.pack()
+        self.create_community_members_entry = tk.Entry(root)
+        self.create_community_members_entry.pack()
+
+        # 创建社区按钮
+        self.create_community_button = tk.Button(root, text="Create community", command=self.create_community)
+        self.create_community_button.pack(pady=10)
+
+        # 加入社区输入框
+        self.join_community_name_label = tk.Label(root, text="Enter the community name to join:")
+        self.join_community_name_label.pack()
+        self.join_community_name_entry = tk.Entry(root)
+        self.join_community_name_entry.pack()
+
+        self.join_community_username_label = tk.Label(root, text="Enter the user name to join community:")
+        self.join_community_username_label.pack()
+        self.join_community_username_entry = tk.Entry(root)
+        self.join_community_username_entry.pack()
+
+        # 加入社区按钮
+        self.join_community_button = tk.Button(root, text="Join community", command=self.join_community)
+        self.join_community_button.pack(pady=10)
+
+        # 离开社区输入框
+        self.leave_community_name_label = tk.Label(root, text="Enter the community name to leave:")
+        self.leave_community_name_label.pack()
+        self.leave_community_name_entry = tk.Entry(root)
+        self.leave_community_name_entry.pack()
+
+        self.leave_community_username_label = tk.Label(root, text="Enter the user name to leave community:")
+        self.leave_community_username_label.pack()
+        self.leave_community_username_entry = tk.Entry(root)
+        self.leave_community_username_entry.pack()
+
+        # 离开社区按钮
+        self.leave_community_button = tk.Button(root, text="Leave community", command=self.leave_community)
+        self.leave_community_button.pack(pady=10)
+
+        # 查找桥梁按钮
+        self.find_bridges_button = tk.Button(root, text="Find bridges", command=self.find_bridges)
+        self.find_bridges_button.pack(pady=10)
 
         # 结果显示框
         self.result_text = tk.Text(root, height=10, width=50)
@@ -201,8 +317,68 @@ class SocialNetworkGUI:
         else:
             self.result_text.insert(tk.END, f"Not found {username} Or there is no recommended friend.")
 
+    def add_friend(self):
+        username1 = self.add_friend_username1_entry.get()
+        username2 = self.add_friend_username2_entry.get()
+        success = self.social_network.add_friend(username1, username2)
+        self.result_text.delete(1.0, tk.END)
+        if success:
+            self.result_text.insert(tk.END, f"{username1} and {username2} are now friends.")
+        else:
+            self.result_text.insert(tk.END, f"Failed to add {username1} and {username2} as friends.")
+
+    def filter_connections(self):
+        interest = self.filter_interest_entry.get()
+        connections = self.social_network.filter_connections(interest)
+        self.result_text.delete(1.0, tk.END)
+        if connections:
+            self.result_text.insert(tk.END, f"Connections related to {interest}:\n")
+            for connection in connections:
+                self.result_text.insert(tk.END, f"{connection[0]} - {connection[1]}\n")
+        else:
+            self.result_text.insert(tk.END, f"No connections found related to {interest}.")
+
+    def create_community(self):
+        community_name = self.create_community_name_entry.get()
+        members_str = self.create_community_members_entry.get()
+        members = members_str.split(',')
+        members = [member.strip() for member in members]
+        self.social_network.create_community(community_name, members)
+        self.result_text.delete(1.0, tk.END)
+        self.result_text.insert(tk.END, f"Community {community_name} created with members: {', '.join(members)}")
+
+    def join_community(self):
+        community_name = self.join_community_name_entry.get()
+        username = self.join_community_username_entry.get()
+        success = self.social_network.join_community(community_name, username)
+        self.result_text.delete(1.0, tk.END)
+        if success:
+            self.result_text.insert(tk.END, f"{username} joined community {community_name}.")
+        else:
+            self.result_text.insert(tk.END, f"Failed to join {username} to community {community_name}.")
+
+    def leave_community(self):
+        community_name = self.leave_community_name_entry.get()
+        username = self.leave_community_username_entry.get()
+        success = self.social_network.leave_community(community_name, username)
+        self.result_text.delete(1.0, tk.END)
+        if success:
+            self.result_text.insert(tk.END, f"{username} left community {community_name}.")
+        else:
+            self.result_text.insert(tk.END, f"Failed to remove {username} from community {community_name}.")
+
+    def find_bridges(self):
+        bridges = self.social_network.find_bridges()
+        self.result_text.delete(1.0, tk.END)
+        if bridges:
+            self.result_text.insert(tk.END, f"Bridges between communities: {', '.join(bridges)}")
+        else:
+            self.result_text.insert(tk.END, "No bridges found between communities.")
+
+
 if __name__ == "__main__":
     root = tk.Tk()
     social_network = SocialNetwork()
     app = SocialNetworkGUI(root, social_network)
     root.mainloop()
+    
