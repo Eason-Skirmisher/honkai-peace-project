@@ -164,8 +164,8 @@ def load_students_from_file(file_path):
         return []
 
 # Specify the absolute file paths
-COURSE_JSON_PATH = r"D:\Users\双鸴\Documents\WeChat Files\wxid_1yunrolhtjk622\FileStorage\File\2025-04\honkai-peace---project\honkai-peace---project\resources\books.json"
-STUDENT_JSON_PATH = r"D:\Users\双鸴\Documents\WeChat Files\wxid_1yunrolhtjk622\FileStorage\File\2025-04\honkai-peace---project\honkai-peace---project\resources\students.json"
+COURSE_JSON_PATH = r"resources\courses.json"
+STUDENT_JSON_PATH = r"resources\students.json"
 
 # Create a library instance
 library = Library()
